@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>expense tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="page header">
+            <div>
+                <p class="eyebrow">personal finance</p>
+                <h1> Expense Tracker</h1>
+                <P class="subtitle">Track your expenses and keep eye on ur money , ughhhh</P>
+            </div>
+        </header>
+        <section class="summary">
+            <article class="summary-card">
+                <p>Remaining balance</p>
+                <h2 id="balance">Rs. 0.0</h2>
+            </article>
+            <article class="summary-card">
+                <p>total income</p>
+                <h2 id="total-income">Rs. 0.0</h2>
+            </article>
+            <article class="summary-card">
+                <p> total expenses</p>
+                <h2 id="total-expense">Rs. 0.0</h2>
+            </article>
+        </section>
+
+        <section class="content">
+            <section class="panel">
+                <h2> Add your Transactions</h2>
+
+                <form id="transaction-form">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" required>
+
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" name="amount" required>
+
+                    <label for="type"> TransactionType</label>
+                    <select id="type" name="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <label for="category">category</label>
+                    <select id="category" name="category" required>
+                        <option value="food">Food</option>
+                        <option value="travel">Transport</option>
+                        <option value="shopping ">shopping</option>
+                        <option value="salary">Salary</option>
+                        <option value="others">Others</option>
+                    </select>
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required>
+                    <button type="submit" class="primary-btn">Add Transaction</button>
+                </form>
+            </section>
+        </section>
+
+        <section class="panel">
+            <div class="history-header">
+                <h2>Transaction History</h2>
+                <select id="filter-type" aria-label="filter transactions ">
+                    <option value="all">All</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+            <div id="transaction-list" class="transaction-list"> </div>
+            <p id="empty-message" class="empty-message">No transactions yet.</p>
+        </section>
+        <footer class="page footer">
+            <p>&copy; developed by sneha</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
