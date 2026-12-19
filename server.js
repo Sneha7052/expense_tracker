@@ -17,7 +17,7 @@ app.get('/', (req, res) => {
 app.post('/transactions', (req, res) => {
     const { description, amount, type, category, transaction_date } = req.body;
     const sql = 'INSERT INTO transactions (title, amount, type, category, transaction_date) VALUES (?, ?, ?, ?, ?)';
-    db.query(sql, [description, amount, type, calkjhgftegory, transaction_date], (err, result) => {
+    db.query(sql, [description, amount, type, category, transaction_date], (err, result) => {
         if (err) { //now sending feedback
             res.status(500).send(err);
             return;
