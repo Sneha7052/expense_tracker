@@ -111,12 +111,12 @@ renderTransactions();
 
 async function loadTransactions() {
     try {
-        const response = await fetch('http://localhost:3000/transactions');
+        const response = await fetch('/transactions');
         if (!response.ok) {
             throw new Error('Failed to fetch transactions');
         }
         const data = await response.json(); //raw format to jason format
-        transactions = data;
+        transactions = data.map(t => ({ ...t, description: t.description || t.title }));
         calculateTotal();
         renderTransactions();
 
