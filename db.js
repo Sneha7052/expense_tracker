@@ -4,7 +4,8 @@ const db = mysql.createConnection({
     port: process.env.MYSQLPORT || 3306,
     user: process.env.MYSQLUSER || 'root',
     password: process.env.MYSQLPASSWORD || '7052',
-    database: process.env.MYSQLDATABASE || 'expense_tracker'
+    database: process.env.MYSQLDATABASE || 'expense_tracker',
+    allowPublicKeyRetrieval: true
 });
 
 db.connect((err) => {
